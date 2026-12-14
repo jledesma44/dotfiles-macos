@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+set -e
+
+CONFIG="install.conf.yaml"
+DOTBOT_DIR="dotbot"
+DOTBOT_BIN="bin/dotbot"
+BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_REPO="https://github.com/jledesma44/dotfiles-base.git"
+BASE_DIR="${DOTFILES_BASE:-$(dirname "${BASEDIR}")/base}"
+
+if [[ ! -d "${BASE_DIR}" ]]; then
+    echo ">> Cloning base dotfiles into ${BASE_DIR}"
+    git clone --recursive "${BASE_REPO}" "${BASE_DIR}"
+fi
+
+"${BASE_DIR}/install"
+
+cd "${BASEDIR}"
+git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
+git submodule update --init --recursive "${DOTBOT_DIR}"
+
+echo ">> Installing macos configuration"
+"${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${CONFIG}"
