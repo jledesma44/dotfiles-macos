@@ -5,14 +5,13 @@ tap "jeffreywildman/virt-manager", trusted: true
 tap "jesseduffield/lazygit"
 tap "jurplel/tap"
 tap "koekeishiya/formulae", "https://github.com/asmvik/homebrew-formulae.git"
+tap "nikitabobko/tap"
 tap "shopify/shopify"
 tap "sst/tap", "https://github.com/anomalyco/homebrew-tap.git"
 # Core application library for C
 brew "glib"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# C library implementing the SSH2 protocol
-brew "libssh2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Bash scripts that integrate bat with various command-line tools
@@ -29,6 +28,8 @@ brew "libevent"
 brew "cask"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
 brew "cloudflared"
+# C library implementing the SSH2 protocol
+brew "libssh2"
 # Modern, maintained replacement for ls
 brew "eza"
 # Like neofetch, but much faster because written mostly in C
@@ -73,8 +74,6 @@ brew "midnight-commander"
 brew "mole"
 # Remote terminal application
 brew "mosh"
-# Fast, highly customisable system info script
-brew "neofetch"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Port scanning utility for large networks
@@ -137,14 +136,20 @@ brew "zsh"
 brew "zsh-completions"
 # App for virtualized guest interaction
 brew "jeffreywildman/virt-manager/virt-viewer"
-# Tool to flash OS images to SD cards & USB drives
-cask "balenaetcher"
+# A CLI tool to build for the Shopify platform
+brew "shopify/shopify/shopify-cli", trusted: true
+# Theme Kit is a tool kit for manipulating shopify themes
+brew "shopify/shopify/themekit", trusted: true
+# AeroSpace is an i3-like tiling window manager for macOS
+cask "nikitabobko/tap/aerospace", trusted: true
 # Anthropic's official Claude AI desktop app
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # GUI for Apple's container CLI
 cask "davit"
+# Tool to flash OS images to SD cards & USB drives
+cask "etcher"
 # Collaborative team software
 cask "figma"
 # Per-application volume mixer, equalizer, and audio router
@@ -153,7 +158,9 @@ cask "finetune"
 cask "firefox"
 # Web browser
 cask "firefox@developer-edition"
+# Hack patched with Nerd Fonts developer icons
 cask "font-hack-nerd-font"
+# San Francisco system typeface for Apple platforms
 cask "font-sf-pro"
 # Free and open-source image editor
 cask "gimp"
@@ -201,6 +208,8 @@ cask "spotify"
 cask "syncthing-app"
 # Temperature monitoring, fan control and diagnostics
 cask "tg-pro"
+# Virtualiser for arm64 hardware
+cask "virtualbox"
 mas "1Password 7", id: 1333542190
 mas "Affinity Designer 2", id: 1616831348
 mas "Amphetamine", id: 937984704
