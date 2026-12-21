@@ -6,6 +6,7 @@
 - clean: ["~", "~/.config"]
 
 - link:
+    ~/.aerospace.toml: .aerospace.toml
     ~/.config/karabiner: karabiner
     ~/.config/kitty-local: kitty
 
